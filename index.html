@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ჩემი ცხოვრების მიმართულება — ქეთი ჩომახაშვილი</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&family=Noto+Serif+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+/* =============================================
+   BRAND SYSTEM
+   Primary Green: #078246
+   Light BG: #f5f8f4
+   Black: #000000
+   ============================================= */
+:root {
+  --green: #078246;
+  --green-dark: #055f32;
+  --green-mid: #0a9e56;
+  --green-light: #e8f5ee;
+  --green-glow: rgba(7, 130, 70, 0.12);
+  --bg: #f5f8f4;
+  --bg-dark: #edf3ea;
+  --black: #000000;
+  --black-soft: #111111;
+  --gray: #555555;
+  --gray-light: #888888;
+  --white: #ffffff;
+  --off-white: #f5f8f4;
+  --text-on-dark: rgba(245, 248, 244, 0.85);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans Georgian', 'Sylfaen', sans-serif;
+  background: var(--bg);
+  color: var(--black);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =============================================
+   URGENCY BAR
+   ============================================= */
+.urgency-bar {
+  background: var(--black);
+  padding: 12px 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.urgency-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.urgency-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+.urgency-text em { color: #5dde96; font-style: normal; }
+.countdown {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.count-unit {
+  background: rgba(255,255,255,0.1);
+  border-radius: 5px;
+  padding: 5px 10px;
+  text-align: center;
+  min-width: 46px;
+}
+.count-num {
+  display: block;
+  font-size: 17px;
+  font-weight: 900;
+  color: #5dde96;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.count-label {
+  display: block;
+  font-size: 8px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+.count-sep { color: rgba(255,255,255,0.4); font-size: 18px; font-weight: 300; }
+
+/* =============================================
+   HERO
+   ============================================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  overflow: hidden;
+  border-bottom: 3px solid var(--green);
+}
+
+/* Geometric background shapes */
+.hero-shapes-back, .hero-shapes-mid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sh {
+  position: absolute;
+}
+.sh-rect {
+  width: 320px; height: 180px;
+  border: 1.5px solid rgba(7,130,70,0.15);
+  border-radius: 4px;
+  top: 10%; right: 6%;
+}
+.sh-rect2 {
+  width: 140px; height: 140px;
+  border: 1px solid rgba(7,130,70,0.1);
+  border-radius: 4px;
+  bottom: 15%; left: 4%;
+  transform: rotate(20deg);
+}
+.sh-circle {
+  width: 200px; height: 200px;
+  border: 1px solid rgba(7,130,70,0.08);
+  border-radius: 50%;
+  top: 55%; left: 12%;
+}
+.sh-dot {
+  width: 8px; height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+  top: 28%; left: 7%;
+}
+.sh-dot2 {
+  width: 5px; height: 5px;
+  background: var(--green);
+  border-radius: 50%;
+  top: 72%; right: 18%;
+  opacity: 0.4;
+}
+.sh-line {
+  width: 180px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(7,130,70,0.25), transparent);
+  bottom: 32%; right: 8%;
+  transform: rotate(-20deg);
+}
+.sh-diamond {
+  width: 44px; height: 44px;
+  border: 1.5px solid rgba(7,130,70,0.18);
+  top: 62%; right: 12%;
+  transform: rotate(45deg);
+}
+
+@keyframes floatA {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-16px) rotate(3deg); }
+}
+@keyframes floatB {
+  0%,100% { transform: translateY(0) rotate(20deg); }
+  50% { transform: translateY(-10px) rotate(24deg); }
+}
+@keyframes floatC {
+  0%,100% { transform: translateY(0) rotate(45deg); }
+  50% { transform: translateY(-8px) rotate(49deg); }
+}
+@keyframes floatD {
+  0%,100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
+.fa { animation: floatA 8s ease-in-out infinite; }
+.fb { animation: floatB 10s ease-in-out infinite 1s; }
+.fc { animation: floatC 7s ease-in-out infinite 0.5s; }
+.fd { animation: floatD 9s ease-in-out infinite 2s; }
+
+/* Hero green side accent */
+.hero-accent-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, transparent, var(--green), transparent);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 820px;
+  padding: 80px 28px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(7,130,70,0.1);
+  border: 1px solid rgba(7,130,70,0.3);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 18px;
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+.hero-tag .dot {
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+.hero-date {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray);
+  margin-bottom: 28px;
+  letter-spacing: 0.05em;
+}
+.hero-date strong { color: var(--black); }
+
+.hero-title {
+  font-size: clamp(40px, 6.5vw, 76px);
+  font-weight: 900;
+  line-height: 1.08;
+  color: var(--black);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+.hero-title .green { color: var(--green); }
+
+.hero-divider {
+  width: 48px;
+  height: 3px;
+  background: var(--green);
+  margin: 22px auto;
+  border-radius: 2px;
+}
+
+.hero-sub {
+  font-size: clamp(15px, 2vw, 19px);
+  color: var(--gray);
+  line-height: 1.75;
+  margin-bottom: 32px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-promise-box {
+  background: var(--green-light);
+  border: 1px solid rgba(7,130,70,0.25);
+  border-radius: 4px;
+  padding: 16px 24px;
+  margin: 0 auto 36px;
+  max-width: 540px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.hero-promise-box .icon { font-size: 22px; flex-shrink: 0; }
+.hero-promise-box p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+}
+.hero-promise-box p { color: var(--black-soft); }
+.hero-promise-box p strong { color: var(--black); }
+
+.hero-cta-group {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.btn-green {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  font-family: 'Noto Sans Georgian', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 17px 42px;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  letter-spacing: 0.01em;
+}
+.btn-green:hover {
+  background: var(--green-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(7,130,70,0.35);
+}
+
+.btn-outline-black {
+  display: inline-block;
+  background: transparent;
+  color: var(--black);
+  font-family: 'Noto Sans Georgian', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 16px 32px;
+  border-radius: 3px;
+  border: 1.5px solid rgba(0,0,0,0.2);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.btn-outline-black:hover {
+  border-color: var(--green);
+  color: var(--green);
+  transform: translateY(-2px);
+}
+
+/* keep old class for compatibility */
+.btn-outline-white {
+  display: inline-block;
+  background: transparent;
+  color: var(--black);
+  font-family: 'Noto Sans Georgian', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 16px 32px;
+  border-radius: 3px;
+  border: 1.5px solid rgba(0,0,0,0.2);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.btn-outline-white:hover {
+  border-color: var(--green);
+  color: var(--green);
+  transform: translateY(-2px);
+}
+
+.hero-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--gray-light);
+}
+.trust-check { color: var(--green); font-size: 13px; }
+
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+  50% { transform: translateX(-50%) translateY(8px); opacity: 0.9; }
+}
+.scroll-ind {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce 2.2s ease-in-out infinite;
+  cursor: pointer;
+}
+
+/* =============================================
+   SHARED SECTION STYLES
+   ============================================= */
+.sec { padding: 96px 24px; }
+.sec-inner { max-width: 1100px; margin: 0 auto; }
+.sec-inner.narrow { max-width: 800px; }
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 14px;
+}
+
+.sec-title {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  color: var(--black);
+}
+.sec-title.white { color: #fff; }
+
+.sec-sub {
+  font-size: 16px;
+  color: var(--gray);
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 52px;
+}
+.sec-sub.wide { max-width: 720px; }
+.sec-sub.white { color: rgba(255,255,255,0.7); }
+
+.green-line {
+  width: 40px;
+  height: 3px;
+  background: var(--green);
+  border-radius: 2px;
+  margin-bottom: 20px;
+}
+
+/* =============================================
+   PAIN SECTION
+   ============================================= */
+.sec-pain { background: var(--black); }
+
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  margin-top: 48px;
+  border: 2px solid rgba(255,255,255,0.06);
+}
+@media (max-width: 640px) { .pain-grid { grid-template-columns: 1fr; } }
+
+.pain-cell {
+  background: #0d0d0d;
+  padding: 28px 30px;
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: all 0.25s;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.pain-cell:hover {
+  background: rgba(7,130,70,0.07);
+  border-color: rgba(7,130,70,0.18);
+}
+.pain-quote-mark {
+  color: var(--green);
+  font-size: 28px;
+  font-family: 'Noto Serif Georgian', serif;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: -4px;
+}
+.pain-text {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+}
+.pain-text strong { color: #fff; font-weight: 600; }
+
+.pain-deep {
+  margin-top: 48px;
+  border-left: 4px solid var(--green);
+  padding: 32px 36px;
+  background: rgba(7,130,70,0.07);
+}
+@media (max-width: 600px) { .pain-deep { padding: 24px 20px; } }
+.pain-deep p {
+  font-family: 'Noto Serif Georgian', serif;
+  font-size: clamp(16px, 2.2vw, 21px);
+  color: rgba(255,255,255,0.9);
+  line-height: 1.8;
+  font-style: italic;
+}
+.pain-deep p em { color: #5dde96; font-style: normal; font-weight: 600; }
+.pain-deep .author {
+  margin-top: 16px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  font-style: normal;
+  font-family: 'Noto Sans Georgian', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* =============================================
+   ABOUT
+   ============================================= */
+.sec-about { background: var(--bg); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 70px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+.about-card {
+  background: var(--black);
+  padding: 44px 40px;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--green);
+}
+.about-card-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.about-card-title {
+  font-size: 13px;
+  color: #5dde96;
+  font-weight: 600;
+  margin-bottom: 28px;
+  letter-spacing: 0.04em;
+}
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.astat {
+  background: rgba(7,130,70,0.12);
+  border: 1px solid rgba(7,130,70,0.2);
+  border-radius: 3px;
+  padding: 16px 14px;
+  text-align: center;
+}
+.astat-num {
+  font-size: 24px;
+  font-weight: 900;
+  color: #5dde96;
+  display: block;
+  line-height: 1;
+}
+.astat-lbl {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 4px;
+  display: block;
+}
+.cert-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.cert-tag {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+}
+
+.about-text .big-q {
+  font-family: 'Noto Serif Georgian', serif;
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-style: italic;
+  color: var(--black);
+  line-height: 1.65;
+  margin-bottom: 22px;
+  border-left: 3px solid var(--green);
+  padding-left: 20px;
+}
+.about-text p {
+  font-size: 15px;
+  color: var(--gray);
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+.about-text p strong { color: var(--black); }
+
+/* =============================================
+   MODULES
+   ============================================= */
+.sec-modules { background: var(--bg); }
+
+.modules-wrap {
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  background: transparent;
+}
+@media (max-width: 900px) {
+  .modules-wrap { grid-template-columns: 1fr; }
+}
+
+.mod-card {
+  background: #fff;
+  border: 1.5px solid rgba(7,130,70,0.12);
+  padding: 40px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  border-radius: 3px;
+}
+.mod-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 0;
+  background: var(--green);
+  transition: height 0.3s;
+}
+.mod-card:hover { border-color: rgba(7,130,70,0.35); box-shadow: 0 8px 32px rgba(7,130,70,0.1); transform: translateY(-3px); }
+.mod-card:hover::after { height: 3px; }
+
+.mod-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green-mid);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.mod-icon-wrap {
+  width: 48px; height: 48px;
+  border: 1.5px solid rgba(7,130,70,0.3);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.mod-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--black);
+  margin-bottom: 6px;
+}
+.mod-sub {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--green);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.mod-desc {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+.mod-list {
+  list-style: none;
+  margin-bottom: 24px;
+}
+.mod-list li {
+  font-size: 13px;
+  color: var(--gray);
+  padding: 6px 0;
+  padding-left: 18px;
+  position: relative;
+  line-height: 1.5;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.mod-list li:last-child { border-bottom: none; }
+.mod-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-size: 12px;
+}
+.mod-result {
+  background: var(--green-light);
+  border-left: 2px solid var(--green);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--black-soft);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ruka-box {
+  margin-top: 52px;
+  background: var(--green);
+  padding: 44px 52px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+}
+@media (max-width: 700px) {
+  .ruka-box { grid-template-columns: 1fr; padding: 32px 24px; }
+}
+.ruka-box h3 {
+  font-size: 24px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.ruka-box p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.7;
+}
+.ruka-badge {
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  padding: 16px 24px;
+  border-radius: 3px;
+  text-align: center;
+  white-space: nowrap;
+}
+.ruka-badge span {
+  display: block;
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+}
+.ruka-badge small {
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.05em;
+}
+
+/* =============================================
+   TESTIMONIALS
+   ============================================= */
+.sec-testimonials { background: var(--bg); }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 52px;
+}
+@media (max-width: 720px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+.t-card {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.07);
+  padding: 32px 28px;
+  border-radius: 2px;
+  transition: all 0.25s;
+  position: relative;
+}
+.t-card:hover {
+  box-shadow: 0 6px 32px rgba(0,0,0,0.08);
+  transform: translateY(-3px);
+}
+.t-card::before {
+  content: '"';
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  font-size: 64px;
+  color: rgba(7,130,70,0.1);
+  font-family: 'Noto Serif Georgian', serif;
+  line-height: 1;
+}
+.t-stars { color: #f5a623; font-size: 14px; margin-bottom: 12px; letter-spacing: 2px; }
+.t-quote {
+  font-family: 'Noto Serif Georgian', serif;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.85;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.t-quote strong { color: var(--black); font-style: normal; font-family: 'Noto Sans Georgian', sans-serif; }
+.t-author {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.t-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.t-author-name { font-size: 13px; font-weight: 700; color: var(--black); display: block; }
+.t-author-loc { font-size: 11px; color: var(--gray-light); }
+
+/* =============================================
+   PRICING
+   ============================================= */
+.sec-pricing { background: var(--bg-dark); }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 52px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
+}
+
+.p-card {
+  background: #fff;
+  border: 1.5px solid rgba(0,0,0,0.08);
+  border-radius: 3px;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.25s;
+}
+.p-card:hover {
+  box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+  transform: translateY(-4px);
+}
+.p-card.best {
+  border-color: var(--green);
+  background: #fff;
+  transform: scale(1.02);
+}
+.p-card.best:hover { transform: scale(1.02) translateY(-4px); }
+
+.best-label {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--green);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.p-tier {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.p-tier.basic { color: #555; }
+.p-tier.standard { color: var(--green); }
+.p-tier.premium { color: #b07d1a; }
+
+.p-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--black);
+  margin-bottom: 6px;
+}
+.p-promise {
+  font-size: 12px;
+  color: var(--gray);
+  font-style: italic;
+  margin-bottom: 24px;
+  line-height: 1.5;
+  min-height: 36px;
+}
+.p-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.p-price-main { font-size: 52px; font-weight: 900; color: var(--black); line-height: 1; }
+.p-price-cur { font-size: 24px; font-weight: 700; color: var(--gray); }
+.p-price-was {
+  font-size: 13px;
+  color: var(--gray-light);
+  margin-bottom: 20px;
+}
+.p-price-was s { color: #e04040; }
+
+.p-divider { height: 1px; background: rgba(0,0,0,0.07); margin: 18px 0; }
+
+.p-features {
+  list-style: none;
+  flex: 1;
+  margin-bottom: 24px;
+}
+.p-features li {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--gray);
+  padding: 7px 0;
+  line-height: 1.5;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.p-features li:last-child { border-bottom: none; }
+.p-features li.hi { color: var(--black); font-weight: 500; }
+.p-features li.lo { color: #bbb; text-decoration: line-through; }
+.p-check { color: var(--green); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.p-check.gold { color: #c08820; }
+.p-cross { color: #ccc; font-size: 14px; flex-shrink: 0; }
+
+.p-scarcity {
+  font-size: 11px;
+  color: #c03030;
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-buy {
+  display: block;
+  text-align: center;
+  font-family: 'Noto Sans Georgian', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 14px 20px;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: all 0.2s;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+.btn-buy-basic {
+  background: transparent;
+  border: 2px solid #111;
+  color: #111;
+}
+.btn-buy-basic:hover { background: #111; color: #fff; transform: translateY(-2px); }
+.btn-buy-standard {
+  background: var(--green);
+  color: #fff;
+  border: 2px solid var(--green);
+}
+.btn-buy-standard:hover { background: var(--green-dark); border-color: var(--green-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(7,130,70,0.3); }
+.btn-buy-premium {
+  background: #111;
+  color: #fff;
+  border: 2px solid #111;
+}
+.btn-buy-premium:hover { background: #333; border-color: #333; transform: translateY(-2px); }
+
+.pricing-note {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.8;
+}
+.pricing-note strong { color: var(--black); }
+
+/* =============================================
+   GUARANTEE
+   ============================================= */
+.sec-guarantee { background: var(--black); }
+
+.g-intro {
+  font-family: 'Noto Serif Georgian', serif;
+  font-size: clamp(16px, 2.2vw, 21px);
+  font-style: italic;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+
+.g-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.07);
+  margin-top: 44px;
+}
+@media (max-width: 900px) { .g-grid { grid-template-columns: 1fr; } }
+
+.g-card {
+  background: #0a0a0a;
+  padding: 36px 28px;
+  transition: all 0.25s;
+}
+.g-card:hover { background: rgba(7,130,70,0.07); }
+.g-icon { font-size: 34px; margin-bottom: 14px; }
+.g-title { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+.g-desc { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.8; }
+.g-desc strong { color: #5dde96; }
+
+.g-bottom {
+  margin-top: 44px;
+  border: 1.5px solid rgba(7,130,70,0.25);
+  padding: 36px 44px;
+  background: rgba(7,130,70,0.05);
+}
+@media (max-width: 600px) { .g-bottom { padding: 24px 20px; } }
+.g-bottom-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.g-bottom-text {
+  font-family: 'Noto Serif Georgian', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+.g-checks {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.g-check-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+}
+.g-check-item .c { color: #5dde96; }
+
+/* =============================================
+   FAQ
+   ============================================= */
+.sec-faq { background: var(--bg); }
+
+.faq-list { margin-top: 44px; max-width: 780px; }
+.faq-item { border-bottom: 1px solid rgba(0,0,0,0.09); }
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  font-family: 'Noto Sans Georgian', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--black);
+  text-align: left;
+  padding: 20px 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--green); }
+.faq-plus {
+  width: 26px; height: 26px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: transform 0.3s, background 0.2s, color 0.2s;
+  color: var(--gray-light);
+}
+.faq-q.open { color: var(--green); }
+.faq-q.open .faq-plus {
+  transform: rotate(45deg);
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.faq-a {
+  display: none;
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.85;
+  padding-bottom: 20px;
+}
+.faq-a.open { display: block; }
+.faq-a strong { color: var(--black); }
+
+/* =============================================
+   CLOSING
+   ============================================= */
+.sec-closing {
+  padding: 120px 24px;
+  background: var(--green);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.closing-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cs1 {
+  position: absolute;
+  width: 300px; height: 300px;
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  top: -100px; right: -60px;
+}
+.cs2 {
+  position: absolute;
+  width: 200px; height: 200px;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 50%;
+  bottom: -80px; left: -40px;
+}
+.cs3 {
+  position: absolute;
+  width: 60px; height: 60px;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  bottom: 30%; right: 15%;
+  transform: rotate(45deg);
+}
+.closing-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.closing-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 14px;
+  display: block;
+}
+.closing-title {
+  font-size: clamp(34px, 5.5vw, 60px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.closing-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+.closing-date-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 2px;
+  margin-bottom: 36px;
+}
+.closing-btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.btn-white {
+  display: inline-block;
+  background: #fff;
+  color: var(--green-dark);
+  font-family: 'Noto Sans Georgian', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 17px 40px;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-white:hover { background: var(--off-white); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+.btn-outline-green-inv {
+  display: inline-block;
+  background: transparent;
+  color: #fff;
+  font-family: 'Noto Sans Georgian', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 16px 32px;
+  border-radius: 3px;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-outline-green-inv:hover { border-color: #fff; transform: translateY(-2px); }
+.closing-basic {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 14px;
+}
+.closing-basic a { color: rgba(255,255,255,0.9); font-weight: 600; text-decoration: underline; }
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+  background: #0a0a0a;
+  padding: 36px 24px;
+  text-align: center;
+}
+.footer-name { font-size: 15px; font-weight: 700; color: #5dde96; margin-bottom: 6px; }
+.footer-sub { font-size: 12px; color: rgba(255,255,255,0.35); line-height: 1.7; }
+
+/* =============================================
+   UTILITIES
+   ============================================= */
+@media (max-width: 600px) {
+  .sec { padding: 72px 20px; }
+  .hero-content { padding: 100px 20px 80px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ URGENCY BAR ══════════════════════════════ -->
+<div class="urgency-bar">
+  <div class="urgency-inner">
+    <div class="urgency-text">⚡ ფასები იზრდება <em>28 მაისს, შუაღამეს</em> — დაზოგე 100–150 ₾</div>
+    <div class="countdown">
+      <div class="count-unit"><span class="count-num" id="cd-d">00</span><span class="count-label">დღე</span></div>
+      <span class="count-sep">:</span>
+      <div class="count-unit"><span class="count-num" id="cd-h">00</span><span class="count-label">საათი</span></div>
+      <span class="count-sep">:</span>
+      <div class="count-unit"><span class="count-num" id="cd-m">00</span><span class="count-label">წუთი</span></div>
+      <span class="count-sep">:</span>
+      <div class="count-unit"><span class="count-num" id="cd-s">00</span><span class="count-label">წამი</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HERO ════════════════════════════════════ -->
+<section class="hero" id="top">
+  <div class="hero-accent-line"></div>
+  <div class="hero-shapes-back">
+    <div class="sh sh-rect fa"></div>
+    <div class="sh sh-circle fb"></div>
+    <div class="sh sh-line fd"></div>
+  </div>
+  <div class="hero-shapes-mid">
+    <div class="sh sh-rect2 fb"></div>
+    <div class="sh sh-dot fa"></div>
+    <div class="sh sh-dot2 fd"></div>
+    <div class="sh sh-diamond fc"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="dot"></span>
+      LIVE ტრენინგი · 30 მაისი · 11:00
+    </div>
+    <div class="hero-date">ქეთი ჩომახაშვილი · <strong>PCC · PMP</strong> · ქოუჩი და მენტორი</div>
+
+    <h1 class="hero-title">
+      ჩემი ცხოვრების<br><span class="green">მიმართულება</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">
+      4 საათი — გაურკვევლობიდან საკუთარ თავთან დაბრუნებამდე.<br>
+      გაიგე სად ხარ, სად გინდა — და გადადგი პირველი ნაბიჯი ახლავე.
+    </p>
+
+    <div class="hero-promise-box">
+      <span class="icon">🗺</span>
+      <p>ტრენინგის ბოლოს გამოდიხარ <strong>„ჩემი მიმართულების რუკით"</strong> — კონკრეტული, შევსებული დოკუმენტი. შენი. ქაღალდზე.</p>
+    </div>
+
+    <div class="hero-cta-group">
+      <a href="https://ecom.tbcpayments.ge/New/pay/product/p9SLVqMmcwh?lang=KA" class="btn-green">სტანდარტული — 197 ₾</a>
+      <a href="#pricing" class="btn-outline-white">ყველა პაკეტი ↓</a>
+    </div>
+
+    <div class="hero-trust">
+      <div class="trust-item"><span class="trust-check">✓</span> 7-დღიანი სრული გარანტია</div>
+      <div class="trust-item"><span class="trust-check">✓</span> 500+ კლიენტი · 80,000+ გამომწერი</div>
+      <div class="trust-item"><span class="trust-check">✓</span> ჩანაწერი 14 დღით</div>
+    </div>
+  </div>
+
+  <div class="scroll-ind" onclick="document.getElementById('pain').scrollIntoView({behavior:'smooth'})">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<!-- ══ PAIN ════════════════════════════════════ -->
+<section class="sec sec-pain" id="pain">
+  <div class="sec-inner">
+    <span class="eyebrow">შენ ამას გრძნობ?</span>
+    <h2 class="sec-title white" style="max-width:560px;">ეს ფიქრები — ნაცნობია?</h2>
+    <div class="green-line"></div>
+
+    <div class="pain-grid">
+      <div class="pain-cell">
+        <span class="pain-quote-mark">"</span>
+        <p class="pain-text"><strong>„არ ვიცი, რა მინდა"</strong> — სამსახური გაქვს, ოჯახი გაქვს, ყოველდღე ფუნქციონირებ. მაგრამ სიხარული — ვერ ახსოვს.</p>
+      </div>
+      <div class="pain-cell">
+        <span class="pain-quote-mark">"</span>
+        <p class="pain-text"><strong>„სხვებისთვის ვცხოვრებ"</strong> — ოჯახი, სამსახური, ყველა. „მე" — ბოლო ადგილზეა. „არა" ვერ ვთქვი. ჩემი საჭიროება — არარა.</p>
+      </div>
+      <div class="pain-cell">
+        <span class="pain-quote-mark">"</span>
+        <p class="pain-text"><strong>„ყველა წინ მიდის, მე ადგილზე ვდგავარ"</strong> — ინსტაგრამს ვხსნი და ვჩერდები: „ეს ასე მარტივად შეძლო — მე რატომ ვერა?"</p>
+      </div>
+      <div class="pain-cell">
+        <span class="pain-quote-mark">"</span>
+        <p class="pain-text"><strong>„ათჯერ დავიწყე — ათჯერ მივატოვე"</strong> — კიდევ ვცადო? და ისევ ასე? სინანული, უუნარობის შეგრძნება — ყოველ ჯერზე.</p>
+      </div>
+      <div class="pain-cell">
+        <span class="pain-quote-mark">"</span>
+        <p class="pain-text"><strong>„გვიანია"</strong> — 40 გადაცილებული. ოცნებების ასაკი გავიდა. ეს ცვლილება ახლა? ამ ასაკში? ვინ გამიგებს?</p>
+      </div>
+      <div class="pain-cell">
+        <span class="pain-quote-mark">"</span>
+        <p class="pain-text"><strong>„ვიცი სად ვარ — მაგრამ სად მინდა, ვერ ვხედავ"</strong> — ღამე ვწვები და ვფიქრობ: „ეს ნამდვილად ის ცხოვრებაა?"</p>
+      </div>
+    </div>
+
+    <div class="pain-deep">
+      <p>„მეშინია, რომ <em>ჩემს ნამდვილ ოცნებებს გაუვიდა ვადა</em>. ვარ სხვისი ცოლი, სხვისი დედა, სხვისი თანამშრომელი — მაგრამ ჩემი თავი, <em>ჩემი იდენტობა — დავკარგე</em>."</p>
+      <p class="author">ეს არ არის „უუნარობა" — ეს არის იდენტობის კრიზისი. ზუსტად ამისთვის შეიქმნა ეს პროგრამა.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ════════════════════════════════════ -->
+<section class="sec sec-about">
+  <div class="sec-inner">
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-card-name">ქეთი ჩომახაშვილი</div>
+        <div class="about-card-title">პერს. და პროფ. განვითარების ქოუჩი · მენტორი</div>
+        <div class="about-stats">
+          <div class="astat"><span class="astat-num">500+</span><span class="astat-lbl">კლიენტი</span></div>
+          <div class="astat"><span class="astat-num">80K+</span><span class="astat-lbl">გამომწერი</span></div>
+          <div class="astat"><span class="astat-num">5 წელი</span><span class="astat-lbl">ქოუჩინგი</span></div>
+          <div class="astat"><span class="astat-num">20 წელი</span><span class="astat-lbl">იურიდ. სფერო</span></div>
+        </div>
+        <div class="cert-row">
+          <span class="cert-tag">ICF PCC</span>
+          <span class="cert-tag">PMP</span>
+          <span class="cert-tag">Enneagram</span>
+          <span class="cert-tag">Mentor</span>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <span class="eyebrow">ვინ ვარ მე</span>
+        <h2 class="sec-title" style="margin-bottom:20px;">„ვიცი, როგორ ჭრის ეს კითხვა."</h2>
+        <p class="big-q">„მეც ვიდექი კარიერის პიკში და ვეკითხებოდი: 'ეს ნამდვილად ის ცხოვრებაა, რომელიც მინდოდა, რომ მქონოდა?'"</p>
+        <p>5 წელია ვმუშაობ პერსონალური და პროფესიული განვითარების ქოუჩად. 500-ზე მეტ ადამიანთან — ჯგუფური ტრენინგებით და ინდივიდუალური სესიებით.</p>
+        <p>ეს ტრენინგი <strong>მოტივაციის ტრენინგი არ არის</strong>. არ ვეტყვი: „ყველაფერი შეგიძლია!" გამოდიხარ კონკრეტული დოკუმენტით — <strong>„ჩემი მიმართულების რუკით"</strong> — ქაღალდზე, შენს ხელში.</p>
+        <p style="font-style:italic;color:var(--gray-light);">„ჩემი რეპუტაცია 80,000 ადამიანის წინაშეა. შედეგი ჩემთვის — პირველია."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MODULES ══════════════════════════════════ -->
+<section class="sec sec-modules">
+  <div class="sec-inner">
+    <span class="eyebrow">3 მოდული · 4 საათი</span>
+    <h2 class="sec-title">სამი კითხვა — ერთი პასუხი</h2>
+    <div class="green-line"></div>
+    <p class="sec-sub">ლოგიკა მარტივია, შინაარსი — ღრმა. სანამ სად გინდა წახვიდე, უნდა იცოდე ვინ ხარ, რა გინდა, და — რატომ.</p>
+
+    <div class="modules-wrap">
+      <!-- Module 1 -->
+      <div class="mod-card">
+        <div class="mod-num">მოდული 01</div>
+        <div class="mod-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div class="mod-title">ვინ ვარ?</div>
+        <div class="mod-sub">Identity</div>
+        <p class="mod-desc">სანამ სად გინდა წახვიდე — უნდა იცოდე, ვინ ხარ. ნიღბის გარეშე. სხვის სიტყვების გარეშე.</p>
+        <ul class="mod-list">
+          <li>ჩემი ამჟამინდელი ცხოვრების სრული სურათი</li>
+          <li>ჩემი ღირებულებები — რაზე ვდგავარ ნამდვილად</li>
+          <li>ძლიერი მხარეები — რასაც სხვები ხედავენ</li>
+          <li>ვინ ვარ სოციალური ნიღბის გარეშე</li>
+        </ul>
+        <div class="mod-result">💡 „ეს ვარ მე" — პირველად, საკუთარი სიტყვებით</div>
+      </div>
+
+      <!-- Module 2 -->
+      <div class="mod-card">
+        <div class="mod-num">მოდული 02</div>
+        <div class="mod-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="mod-title">რა მინდა?</div>
+        <div class="mod-sub">Vision</div>
+        <p class="mod-desc">ოცნება — არა „რეალისტური." ნამდვილი. შენი. „გადადებული ცხოვრება" ქაღალდზე.</p>
+        <ul class="mod-list">
+          <li>„გადადებული ცხოვრების" სია — „ოდესმეს" გადადე</li>
+          <li>3 წლის ხედვა — კონკრეტული, ვიზუალური</li>
+          <li>„ჩემი საუკეთესო ვარიანტი" — ვინ ვარ</li>
+          <li>„მიმართულების რუკის" პირველი ნახაზი</li>
+        </ul>
+        <div class="mod-result">💡 „ეს მინდა" — შენი, არა ვიღაცის ოცნება</div>
+      </div>
+
+      <!-- Module 3 -->
+      <div class="mod-card">
+        <div class="mod-num">მოდული 03</div>
+        <div class="mod-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="mod-title">რატომ მინდა?</div>
+        <div class="mod-sub">Motivation</div>
+        <p class="mod-desc">„რა მინდა" ყველამ იცის. „რატომ" — ეს ის კითხვაა, რომელიც ყველაფერს ცვლის.</p>
+        <ul class="mod-list">
+          <li>ჩემი ღრმა „რატომ" — რისთვის ნამდვილად</li>
+          <li>სინანულის სავარჯიშო — 10 წელი წინ</li>
+          <li>მოტივაციის წყარო — ჩემი ენეა-ტიპით</li>
+          <li>3 კონკრეტული ნაბიჯი — ხვალიდან</li>
+        </ul>
+        <div class="mod-result">💡 „ჩემი მიმართულების რუკა" — სრული, ხელში</div>
+      </div>
+    </div>
+
+    <div class="ruka-box">
+      <div>
+        <h3>🗺 „ჩემი მიმართულების რუკა" — საბოლოო შედეგი</h3>
+        <p>ტრენინგის ბოლოს გამოდიხარ კონკრეტული, სრულად შევსებული დოკუმენტით. ვინ ვარ · რა მინდა · რატომ · პირველი ნაბიჯი. ეს ქაღალდზეა. ეს შენია. ეს — ივიწყება?</p>
+      </div>
+      <div class="ruka-badge">
+        <span>4 საათი</span>
+        <small>ერთი ტრენინგი</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══════════════════════════════ -->
+<section class="sec sec-testimonials">
+  <div class="sec-inner">
+    <span class="eyebrow">რეალური ამბები</span>
+    <h2 class="sec-title">ისინი ამბობენ</h2>
+    <div class="green-line"></div>
+
+    <div class="testimonials-grid">
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">„40 წელი გავიდა და ვერ ვპასუხობდი მარტივ კითხვაზე: 'ვინ ხარ?' ვიყავი ვიღაცის დედა, ვიღაცის ცოლი. ამ ტრენინგის შემდეგ <strong>პირველად ვთქვი: 'მე ვარ...' — და ვიცოდი, რომ სიმართლე ვთქვი.</strong>"</p>
+        <div class="t-author">
+          <div class="t-avatar">ნ</div>
+          <div><span class="t-author-name">ნინო</span><span class="t-author-loc">43 წლის · თბილისი</span></div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">„47 წლის ვიყავი, როდესაც ჩავრიცხე. ვფიქრობდი: 'ახლა? ამ ასაკში?' <strong>ქეთიმ ერთი წინადადება მითხრა: 'გვიანი მხოლოდ მაშინაა, როდესაც ჩერდები.'</strong> ახლა 48 ვარ — და პირველად ვცხოვრობ."</p>
+        <div class="t-author">
+          <div class="t-avatar">თ</div>
+          <div><span class="t-author-name">თამარი</span><span class="t-author-loc">48 წლის · ქუთაისი</span></div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">„ტრენინგიდან ერთი კვირის შემდეგ ქმარმა მკითხა: 'რა მოგივიდა? სხვანაირი ხარ.' ვუთხარი: <strong>'ვიცი, სად მივდივარ.'</strong> ამ 4 სიტყვამ ჩემი ბოლო 10 წლის კითხვას გასცა პასუხი."</p>
+        <div class="t-author">
+          <div class="t-avatar">ე</div>
+          <div><span class="t-author-name">ეკა</span><span class="t-author-loc">39 წლის · თბილისი</span></div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">„10 კურსი მქონდა დაწყებული — 10-ვე მიტოვებული. ამ ტრენინგზე 4 საათი ვიჯექი ბოლომდე. <strong>პირველად ვიგრძენი: ეს ჩემთვის იყო დაწერილი.</strong>"</p>
+        <div class="t-author">
+          <div class="t-avatar">მ</div>
+          <div><span class="t-author-name">მარიამი</span><span class="t-author-loc">38 წლის · თბილისი</span></div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">„წლების განმავლობაში ვწვებოდი კითხვით: 'ეს ნამდვილად ის ცხოვრებაა?' <strong>ტრენინგის მეორე დღეს პირველად ამ კითხვის გარეშე გავიღვიძე.</strong> ეს ერთი დღე — 197 ₾ ათჯერ ღირდა."</p>
+        <div class="t-author">
+          <div class="t-avatar">ს</div>
+          <div><span class="t-author-name">სოფო</span><span class="t-author-loc">44 წლის · თბილისი</span></div>
+        </div>
+      </div>
+
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">„VIP სესიაზე ქეთიმ ერთი კითხვა დამისვა — <strong>მივხვდი, რომ პასუხი ყოველთვის მქონდა. უბრალოდ არასოდეს მითხოვია ჩემი თავისთვის.</strong> ეს — ჩემი ცხოვრების ყველაზე ძვირფასი 60 წუთი."</p>
+        <div class="t-author">
+          <div class="t-avatar">ნ</div>
+          <div><span class="t-author-name">ნინო</span><span class="t-author-loc">52 წლის · თბილისი</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══════════════════════════════════ -->
+<section class="sec sec-pricing" id="pricing">
+  <div class="sec-inner">
+    <span class="eyebrow">3 პაკეტი · შენი გზა</span>
+    <h2 class="sec-title">აირჩიე შენი მიმართულება</h2>
+    <div class="green-line"></div>
+    <p class="sec-sub">სამი პაკეტი — ერთი მიზანი. განსხვავება: ჩემი მონაწილეობის სიღრმე. ყველა პაკეტი მოიცავს „ჩემი მიმართულების რუკას" და 7-დღიან გარანტიას.</p>
+
+    <div class="pricing-grid">
+
+      <!-- BASIC -->
+      <div class="p-card">
+        <div class="p-tier basic">საბაზისო</div>
+        <div class="p-name">შენი ტემპი</div>
+        <p class="p-promise">„შენი სივრცე. შენი სიმშვიდე. შენი პასუხები."</p>
+        <div class="p-price">
+          <span class="p-price-cur">₾</span>
+          <span class="p-price-main">47</span>
+        </div>
+        <p class="p-price-was"><s>67 ₾</s> — 28 მაისიდან</p>
+        <div class="p-divider"></div>
+        <ul class="p-features">
+          <li class="hi"><span class="p-check">✓</span>სამუშაო რვეული (PDF) — ყიდვისთანავე</li>
+          <li class="hi"><span class="p-check">✓</span>3 აუდიო ინსტრუქცია — თითო მოდულზე</li>
+          <li class="hi"><span class="p-check">✓</span>„ჩემი მიმართულების რუკა" — PDF</li>
+          <li><span class="p-check">✓</span>WhatsApp მხარდაჭერა (30 მაისამდე)</li>
+          <li class="lo"><span class="p-cross">✗</span>LIVE ტრენინგი</li>
+          <li class="lo"><span class="p-cross">✗</span>Q&A სესია ქეთისთან</li>
+        </ul>
+        <p class="p-scarcity">⚡ WhatsApp ბონუსი — მხოლოდ 30 მაისამდე</p>
+        <a href="https://ecom.tbcpayments.ge/New/pay/product/2j6AT1sChOf?lang=KA" class="btn-buy btn-buy-basic">შეიძინე — 47 ₾</a>
+      </div>
+
+      <!-- STANDARD -->
+      <div class="p-card best">
+        <div class="best-label">⭐ საუკეთესო არჩევანი</div>
+        <div class="p-tier standard">სტანდარტული</div>
+        <div class="p-name">ერთად გავივლოთ</div>
+        <p class="p-promise">„არ დარჩები მარტო შენს კითხვებთან."</p>
+        <div class="p-price">
+          <span class="p-price-cur">₾</span>
+          <span class="p-price-main" style="color:var(--green);">197</span>
+        </div>
+        <p class="p-price-was"><s>297 ₾</s> — 28 მაისიდან</p>
+        <div class="p-divider"></div>
+        <ul class="p-features">
+          <li class="hi"><span class="p-check">✓</span>სამუშაო რვეული (PDF) — ტრენინგამდე</li>
+          <li class="hi"><span class="p-check">✓</span>4-სთ. LIVE ტრენინგი · 30 მაისი 11:00</li>
+          <li class="hi"><span class="p-check">✓</span>სამივე მოდული — ქეთისთან ერთად</li>
+          <li class="hi"><span class="p-check">✓</span>Q&A სესია ტრენინგის ბოლოს</li>
+          <li class="hi"><span class="p-check">✓</span>დახურული ჯგუფი + მხარდაჭერა</li>
+          <li class="hi"><span class="p-check">✓</span>ჩანაწერი — 14 დღით</li>
+          <li class="hi"><span class="p-check">✓</span>„მიმართულების რუკის" დასრულება</li>
+        </ul>
+        <p class="p-scarcity">🔴 მხოლოდ 20 ადგილი — ვერ გაიზრდება</p>
+        <a href="https://ecom.tbcpayments.ge/New/pay/product/p9SLVqMmcwh?lang=KA" class="btn-buy btn-buy-standard">შეიძინე — 197 ₾</a>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="p-card">
+        <div class="p-tier premium">პრემიუმი · VIP</div>
+        <div class="p-name">პირადი მიმართულება</div>
+        <p class="p-promise">„ჩემი პასუხი, ჩემს ცხოვრებაზე — ქეთისთან ერთად."</p>
+        <div class="p-price">
+          <span class="p-price-cur">₾</span>
+          <span class="p-price-main">347</span>
+        </div>
+        <p class="p-price-was"><s>497 ₾</s> — 28 მაისიდან</p>
+        <div class="p-divider"></div>
+        <ul class="p-features">
+          <li class="hi"><span class="p-check gold">✓</span>ყველაფერი სტანდარტულიდან</li>
+          <li class="hi"><span class="p-check gold">✓</span>1 ინდივ. 60-წუთ. სესია ქეთისთან</li>
+          <li class="hi"><span class="p-check gold">✓</span>პერს. შეფასება „მიმართ. რუკაზე"</li>
+          <li class="hi"><span class="p-check gold">✓</span>შემდეგი ნაბიჯების პირადი გეგმა</li>
+          <li class="hi"><span class="p-check gold">✓</span>„სესია არ გამოადგა" → მეორე უფასოდ</li>
+          <li class="hi"><span class="p-check gold">✓</span>4 გარანტია — 0 რისკი</li>
+        </ul>
+        <p class="p-scarcity">🟣 მხოლოდ 5 ადგილი — 3 დარჩა</p>
+        <a href="https://ecom.tbcpayments.ge/New/pay/product/b9rZumfhW4c?lang=KA" class="btn-buy btn-buy-premium">შეიძინე — 347 ₾</a>
+      </div>
+
+    </div>
+
+    <p class="pricing-note">
+      🟢 „სიმშვიდე და საკუთარი ტემპი" → <strong>საბაზისო 47 ₾</strong> &nbsp;·&nbsp;
+      🔵 „კავშირი და სტრუქტურა" → <strong>სტანდარტული 197 ₾</strong> &nbsp;·&nbsp;
+      🟣 „სწრაფი, პირადი შედეგი" → <strong>პრემიუმი 347 ₾</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ══ GUARANTEE ════════════════════════════════ -->
+<section class="sec sec-guarantee">
+  <div class="sec-inner">
+    <span class="eyebrow" style="color:#5dde96;">0 რისკი</span>
+    <h2 class="sec-title white">ვიცი, რას ფიქრობ.</h2>
+    <div class="green-line"></div>
+    <p class="g-intro">„კიდევ ერთი კურსი. კიდევ ერთი ფული. კიდევ ერთხელ ვცადო — და ისევ ვერაფერი."</p>
+    <p class="sec-sub white">გასაგებია. მეც ასე ვფიქრობდი. სწორედ ამიტომ — <strong style="color:#fff;">შენ ვერაფერს კარგავ:</strong></p>
+
+    <div class="g-grid">
+      <div class="g-card">
+        <div class="g-icon">💯</div>
+        <div class="g-title">7-დღიანი სრული გარანტია</div>
+        <p class="g-desc">გადაიხადე. გახსენი. გაიარე პირველი მოდული. <strong>არ მოგეწონა — თანხას დაგიბრუნებ სრულად, ყოველგვარი კითხვის გარეშე. იმავე დღეს.</strong></p>
+      </div>
+      <div class="g-card">
+        <div class="g-icon">⏱</div>
+        <div class="g-title">„პირველი 30 წუთის" გარანტია</div>
+        <p class="g-desc">ტრენინგი დაიწყო. 30 წუთი გავიდა. <strong>გრძნობ, რომ შენთვის არ არის? გამომიგზავნე მესიჯი — დაგიბრუნებ. კითხვების გარეშე.</strong></p>
+      </div>
+      <div class="g-card">
+        <div class="g-icon">💬</div>
+        <div class="g-title">„კითხვა დარჩა" გარანტია</div>
+        <p class="g-desc">ტრენინგი დამთავრდა. კითხვა გრჩება. <strong>WhatsApp-ში — 24 საათში გიპასუხებ. პირადად.</strong></p>
+      </div>
+    </div>
+
+    <div class="g-bottom">
+      <div class="g-bottom-title">შენ კარგავ მხოლოდ ერთ რამეს — თუ არ იყიდი:</div>
+      <p class="g-bottom-text">„კიდევ ერთ კვირას, კიდევ ერთ თვეს, კიდევ ერთ წელს — იმ კითხვასთან: 'ეს ნამდვილად ის ცხოვრებაა?' 30 მაისი — ერთხელ არის. შემდეგი — არ იქნება."</p>
+      <div class="g-checks">
+        <div class="g-check-item"><span class="c">✅</span> 7 დღე — სრული გარანტია</div>
+        <div class="g-check-item"><span class="c">✅</span> პირველი 30 წუთი — გარანტია</div>
+        <div class="g-check-item"><span class="c">✅</span> კითხვა დარჩა — WhatsApp-ში</div>
+        <div class="g-check-item"><span class="c">✅</span> სესია არ გამოადგა — მეორე უფასოდ (VIP)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══════════════════════════════════════ -->
+<section class="sec sec-faq">
+  <div class="sec-inner narrow">
+    <span class="eyebrow">ხშირი კითხვები</span>
+    <h2 class="sec-title">გაქვს კითხვა?</h2>
+    <div class="green-line"></div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">„ეს ჩემთვისაა, თუ ახალბედებისთვის?"<span class="faq-plus">+</span></button>
+        <div class="faq-a">ეს ტრენინგი სპეციალურად შექმნილია ქალებისთვის, ვინც <strong>უკვე ბევრი გამოცდილება</strong> აქვს — სამსახური, ოჯახი, ცხოვრება — მაგრამ გრძნობს, რომ <strong>მიმართულება დაიკარგა</strong>. ახალბედობა საჭირო არ არის. საჭიროა ერთი გადაწყვეტილება: <strong>„დროა."</strong></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">„რა განსხვავებაა ქოუჩინგისგან?"<span class="faq-plus">+</span></button>
+        <div class="faq-a">ქოუჩინგს ბევრი დრო სჭირდება. ეს ტრენინგი — <strong>4 საათია</strong>. ქოუჩი გეკითხება. ეს ტრენინგი გაძლევს <strong>სტრუქტურას, სივრცეს და ინსტრუმენტებს</strong> — რომ საკუთარ კითხვებს <strong>თავად</strong> უპასუხო. სხვაობა: ჩემ გარეშეც შეგიძლია გააგრძელო.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">„Basic პაკეტი საკმარისია?"<span class="faq-plus">+</span></button>
+        <div class="faq-a"><strong>Basic საკმარისია</strong>, თუ: კომფორტულად მუშაობ მარტო, გაქვს დრო საკუთარ ტემპში, თვითდისციპლინა გაქვს.<br><br><strong>Standard გირჩევ</strong>, თუ: ადრე დაიწყე და ვერ დაამთავრე; გჭირდება „ვიღაც გვერდით"; კითხვა გექნება სწორედ „ყველაზე ძნელ" ადგილას.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">„ვმუშაობ, ოჯახი მყავს — დრო მექნება?"<span class="faq-plus">+</span></button>
+        <div class="faq-a">ტრენინგი — <strong>30 მაისს, 11:00 საათზე, 4 საათი</strong>, ერთი შესვენებით. „4 საათი — ეს ის დრო, რომელსაც Netflix-ზე ვხარჯავთ." თუ ვერ შეხვალ — <strong>ჩანაწერი გამოგეგზავნება, 14 დღის მანძილზე</strong>.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">„ეს 'მოტივაციის' ტრენინგია?"<span class="faq-plus">+</span></button>
+        <div class="faq-a">არა. ეს ტრენინგი — <strong>სამუშაო პროცესია</strong>. გამოდიხარ კონკრეტული დოკუმენტით — <strong>„ჩემი მიმართულების რუკა."</strong> ეს ქაღალდზეა. ეს შენია. ეს ივიწყება?</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">„რა გარანტია მაქვს, რომ შედეგი ექნება?"<span class="faq-plus">+</span></button>
+        <div class="faq-a"><strong>7-დღიანი სრული გარანტია — ყველა პაკეტზე.</strong> გადაიხადე. გაიარე. არ მოგეწონა — ყველაფერს დაგიბრუნებ. კითხვების გარეშე. „ჩემი რეპუტაცია 80,000 ადამიანის წინაშეა. შედეგი — ჩემთვის პირველია."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CLOSING CTA ═══════════════════════════════ -->
+<section class="sec-closing">
+  <div class="closing-shapes">
+    <div class="cs1"></div>
+    <div class="cs2"></div>
+    <div class="cs3"></div>
+  </div>
+  <div class="closing-content">
+    <span class="closing-eyebrow">ბოლო შანსი</span>
+    <h2 class="closing-title">30 მაისი —<br>ერთხელ არის.</h2>
+    <p class="closing-sub">შემდეგი — არ იქნება. ყოველი დღე, რომელსაც ელოდები — კიდევ ერთი დილაა იმ კითხვასთან: „ეს ნამდვილად ის ცხოვრებაა?"</p>
+    <div class="closing-date-tag">⏰ 11:00 საათი · 4 საათი · LIVE + ჩანაწერი 14 დღით</div>
+
+    <div class="closing-btns">
+      <a href="https://ecom.tbcpayments.ge/New/pay/product/p9SLVqMmcwh?lang=KA" class="btn-white" style="font-size:17px;padding:18px 46px;">სტანდარტული — 197 ₾</a>
+      <a href="https://ecom.tbcpayments.ge/New/pay/product/b9rZumfhW4c?lang=KA" class="btn-outline-green-inv" style="font-size:16px;padding:18px 36px;">VIP — 347 ₾</a>
+    </div>
+    <p class="closing-basic">საბაზისო პაკეტი: <a href="https://ecom.tbcpayments.ge/New/pay/product/2j6AT1sChOf?lang=KA">47 ₾ — შეიძინე</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">ქეთი ჩომახაშვილი</div>
+  <div class="footer-sub">
+    Life &amp; Professional Coach · PCC · PMP · ქოუჩი და მენტორი<br>
+    ჩემი ცხოვრების მიმართულება © 2025
+  </div>
+</footer>
+
+<!-- ══ SCRIPTS ═══════════════════════════════════ -->
+<script>
+// Countdown to May 28, 2025 midnight Tbilisi time (UTC+4)
+function updateCountdown() {
+  const target = new Date('2025-05-28T00:00:00+04:00').getTime();
+  const now = Date.now();
+  const diff = target - now;
+  if (diff <= 0) {
+    ['cd-d','cd-h','cd-m','cd-s'].forEach(id => document.getElementById(id).textContent = '00');
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// FAQ
+function toggleFaq(btn) {
+  const a = btn.nextElementSibling;
+  const isOpen = a.classList.contains('open');
+  document.querySelectorAll('.faq-a.open').forEach(el => el.classList.remove('open'));
+  document.querySelectorAll('.faq-q.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) { a.classList.add('open'); btn.classList.add('open'); }
+}
+
+// GSAP
+gsap.registerPlugin(ScrollTrigger);
+
+// Hide on load
+gsap.set(['.hero-tag','.hero-date','.hero-title','.hero-divider','.hero-sub','.hero-promise-box','.hero-cta-group','.hero-trust','.scroll-ind'], {
+  opacity: 0, y: 28
+});
+
+const tl = gsap.timeline({ delay: 0.15 });
+tl.to('.hero-tag',         { opacity:1, y:0, duration:0.5, ease:'power3.out' })
+  .to('.hero-date',        { opacity:1, y:0, duration:0.5, ease:'power3.out' }, '-=0.2')
+  .to('.hero-title',       { opacity:1, y:0, duration:0.9, ease:'power3.out' }, '-=0.25')
+  .to('.hero-divider',     { opacity:1, y:0, duration:0.5, ease:'power2.out' }, '-=0.4')
+  .to('.hero-sub',         { opacity:1, y:0, duration:0.7, ease:'power2.out' }, '-=0.35')
+  .to('.hero-promise-box', { opacity:1, y:0, duration:0.6, ease:'power2.out' }, '-=0.3')
+  .to('.hero-cta-group',   { opacity:1, y:0, duration:0.6, ease:'power2.out' }, '-=0.3')
+  .to('.hero-trust',       { opacity:1, y:0, duration:0.5, ease:'power2.out' }, '-=0.25')
+  .to('.scroll-ind',       { opacity:1, y:0, duration:0.4, ease:'power2.out' }, '-=0.2');
+
+// Mouse parallax
+const hero = document.querySelector('.hero');
+hero.addEventListener('mousemove', e => {
+  const r = hero.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  gsap.to('.hero-shapes-back', { duration:2,   x: x*-40, y: y*-20, ease:'power1.out' });
+  gsap.to('.hero-shapes-mid',  { duration:1.5, x: x*-20, y: y*-10, ease:'power1.out' });
+  gsap.to('.hero-content',     { duration:1.2, x: x*7,   y: y*4,   ease:'power1.out' });
+});
+
+// Scroll: pain cells
+gsap.set('.pain-cell', { opacity:0, y:36 });
+gsap.to('.pain-cell', {
+  scrollTrigger:{ trigger:'.pain-grid', start:'top 78%' },
+  opacity:1, y:0, duration:0.55, stagger:0.09, ease:'power2.out'
+});
+
+// Scroll: module cards (3D flip)
+gsap.set('.mod-card', { opacity:0, y:50, rotateX:16, transformPerspective:900, transformOrigin:'top center' });
+gsap.to('.mod-card', {
+  scrollTrigger:{ trigger:'.modules-wrap', start:'top 72%', toggleActions:'play none none reverse' },
+  opacity:1, y:0, rotateX:0, duration:0.7, stagger:0.12, ease:'power2.out'
+});
+
+// Scroll: pricing
+gsap.set('.p-card', { opacity:0, y:40 });
+gsap.to('.p-card', {
+  scrollTrigger:{ trigger:'.pricing-grid', start:'top 74%' },
+  opacity:1, y:0, duration:0.65, stagger:0.1, ease:'power2.out'
+});
+
+// Scroll: testimonials
+gsap.set('.t-card', { opacity:0, y:36 });
+gsap.to('.t-card', {
+  scrollTrigger:{ trigger:'.testimonials-grid', start:'top 76%' },
+  opacity:1, y:0, duration:0.6, stagger:0.08, ease:'power2.out'
+});
+
+// Scroll: guarantee cards
+gsap.set('.g-card', { opacity:0, y:30 });
+gsap.to('.g-card', {
+  scrollTrigger:{ trigger:'.g-grid', start:'top 76%' },
+  opacity:1, y:0, duration:0.6, stagger:0.1, ease:'power2.out'
+});
+
+// Scroll: section titles
+document.querySelectorAll('.sec-title, .closing-title').forEach(el => {
+  gsap.from(el, {
+    scrollTrigger:{ trigger:el, start:'top 82%' },
+    opacity:0, y:30, duration:0.75, ease:'power3.out'
+  });
+});
+
+// Scroll: ruka box
+gsap.from('.ruka-box', {
+  scrollTrigger:{ trigger:'.ruka-box', start:'top 80%' },
+  opacity:0, y:30, duration:0.7, ease:'power2.out'
+});
+gsap.from('.pain-deep', {
+  scrollTrigger:{ trigger:'.pain-deep', start:'top 80%' },
+  opacity:0, x:-20, duration:0.7, ease:'power2.out'
+});
+</script>
+</body>
+</html>
